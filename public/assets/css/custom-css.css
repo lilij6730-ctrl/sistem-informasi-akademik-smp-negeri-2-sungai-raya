@@ -1,0 +1,101 @@
+:root {
+    --sidebar-expanded: 260px;
+    --sidebar-collapsed: 72px;
+}
+
+.nav-link {
+    border-radius: 0.375rem;
+    color: #344054;
+}
+.nav-link:hover {
+    background-color: #f3f4f6;
+}
+.nav-link.active {
+    background-color: #e6f0ff;
+    color: #1d4ed8;
+}
+
+/* Desktop shell layout */
+@media (min-width: 992px) {
+    .app-shell {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        /* Height handled via min-height using viewport minus header/footer */
+    }
+
+    .sidebar-column {
+        flex: 0 0 var(--sidebar-expanded);
+        width: var(--sidebar-expanded);
+        transition: width 0.2s ease;
+    }
+
+    body.sidebar-collapsed .sidebar-column {
+        flex-basis: var(--sidebar-collapsed);
+        width: var(--sidebar-collapsed);
+    }
+
+    /* Make the static aside fill its column */
+    aside.d-lg-block {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .content-column {
+        flex: 1 1 auto;
+        min-width: 0; /* allow children to shrink and prevent horizontal overflow */
+        transition: all 0.2s ease;
+    }
+
+    /* Hide labels when collapsed, keep icons visible */
+    body.sidebar-collapsed aside.d-lg-block .nav-link span {
+        display: none;
+    }
+    body.sidebar-collapsed aside.d-lg-block .text-uppercase.small {
+        display: none;
+    }
+}
+
+/* Prevent mobile offcanvas backdrop from appearing on desktop sizes during resize */
+@media (min-width: 992px) {
+    .offcanvas-backdrop {
+        display: none !important;
+    }
+}
+
+header[role="banner"] .navbar-brand img {
+    border-radius: 6px;
+}
+
+/* Toggle button icon swap */
+.btn-sidebar-toggle .icon-collapsed {
+    display: none;
+}
+body.sidebar-collapsed .btn-sidebar-toggle .icon-expanded {
+    display: none;
+}
+body.sidebar-collapsed .btn-sidebar-toggle .icon-collapsed {
+    display: inline-block;
+}
+
+/* Improve small-screen usability: prevent layout break by enabling horizontal scroll in content when needed */
+.content-column {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Utility: make tables adapt better on small screens */
+.content-column table {
+    width: 100%;
+}
+
+/* Fill the space between header and footer */
+.app-container {
+    flex: 1 1 auto;
+    min-height: 0; /* allow inner .app-shell to size properly */
+}
+
+/* Ensure the middle shell is at least the viewport height minus header/footer. */
+.app-shell {
+    min-height: calc(100dvh - var(--header-h, 0px) - var(--footer-h, 0px));
+}
